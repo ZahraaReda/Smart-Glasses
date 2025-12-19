@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Glass - Sign Up</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Sign Up Card -->
+        <div class="auth-card" id="signupCard">
+            <div class="auth-header">
+                <i class="bi bi-eyeglasses"></i>
+                <h2>Join Smart Glass</h2>
+                <p class="text-white-50">Create your accessible vision assistant account</p>
+            </div>
+
+            <div class="auth-body">
+                <div class="text-center">
+                    <span class="accessibility-badge">
+                        <i class="bi bi-universal-access me-1"></i>
+                        Accessibility First
+                    </span>
+                </div>
+
+                <!-- Profile Picture Upload -->
+                <div class="profile-upload">
+                    <div class="profile-preview" onclick="document.getElementById('profilePic').click()">
+                        <i class="bi bi-person-circle" id="profileIcon"></i>
+                        <img id="profileImage" style="display: none;">
+                    </div>
+                    <input type="file" id="profilePic" accept="image/*" style="display: none;">
+                    <small class="text-muted">Click to upload profile picture (optional)</small>
+                </div>
+
+                <form id="signupForm">
+                    <!-- Full Name -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-person me-1"></i>Full Name
+                        </label>
+                        <input type="text" class="form-control" id="fullName" required 
+                               placeholder="Enter your full name">
+                    </div>
+
+                    <!-- Email -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-envelope me-1"></i>Email Address
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-envelope"></i>
+                            </span>
+                            <input type="email" class="form-control" id="email" required 
+                                   placeholder="your@email.com">
+                        </div>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-phone me-1"></i>Phone Number
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-phone"></i>
+                            </span>
+                            <input type="tel" class="form-control" id="phone" required 
+                                   placeholder="+20 xxx xxx xxxx">
+                        </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-lock me-1"></i>Password
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-lock"></i>
+                            </span>
+                            <input type="password" class="form-control" id="password" required 
+                                   placeholder="Create a strong password">
+                            <button class="btn btn-outline-secondary toggle-password" type="button" id="togglePassword">
+                                <i class="bi bi-eye" id="eyeIcon"></i>
+                            </button>
+                        </div>
+                        <div class="password-strength">
+                            <div class="password-strength-bar" id="strengthBar"></div>
+                        </div>
+                        <small class="text-muted" id="strengthText"></small>
+                    </div>
+
+                    <!-- Visual Impairment Level -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-eye-slash me-1"></i>Visual Impairment Level
+                        </label>
+                        <select class="form-select" id="impairmentLevel" required>
+                            <option value="">Select level...</option>
+                            <option value="total">Total Blindness</option>
+                            <option value="severe">Severe Visual Impairment</option>
+                            <option value="moderate">Moderate Visual Impairment</option>
+                            <option value="mild">Mild Visual Impairment</option>
+                            <option value="color">Color Blindness</option>
+                        </select>
+                    </div>
+
+                    <!-- Emergency Contact -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-person-badge me-1"></i>Emergency Contact
+                        </label>
+                        <input type="text" class="form-control" id="emergencyContact" 
+                               placeholder="Name and phone number">
+                    </div>
+
+                    <!-- Terms & Conditions -->
+                    <div class="mb-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="terms" required>
+                            <label class="form-check-label" for="terms">
+                                I agree to the <a href="#" class="text-decoration-none">Terms of Service</a> 
+                                and <a href="#" class="text-decoration-none">Privacy Policy</a>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-success btn-lg w-100 mb-3">
+                        <i class="bi bi-person-plus me-2"></i>Create Account
+                    </button>
+
+                    <!-- Divider -->
+                    <div class="divider">
+                        <span>OR</span>
+                    </div>
+
+                    <!-- Social Login -->
+                    <button type="button" class="btn btn-outline-primary w-100">
+                        <i class="bi bi-google me-2"></i>Sign up with Google
+                    </button>
+                </form>
+            </div>
+
+            <div class="auth-footer">
+                Already have an account? <a href="#" id="switchToLogin">Sign In</a>
+            </div>
+        </div>
+
+        <!-- Login Card (Hidden by default) -->
+        <div class="auth-card" id="loginCard" style="display: none;">
+            <div class="auth-header">
+                <i class="bi bi-eyeglasses"></i>
+                <h2>Welcome Back</h2>
+                <p class="text-white-50">Sign in to your Smart Glass account</p>
+            </div>
+
+            <div class="auth-body">
+                <form id="loginForm">
+                    <!-- Email -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-envelope me-1"></i>Email Address
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-envelope"></i>
+                            </span>
+                            <input type="email" class="form-control" id="loginEmail" required 
+                                   placeholder="your@email.com">
+                        </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-lock me-1"></i>Password
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-lock"></i>
+                            </span>
+                            <input type="password" class="form-control" id="loginPassword" required 
+                                   placeholder="Enter your password">
+                        </div>
+                    </div>
+
+                    <!-- Remember Me -->
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="remember">
+                            <label class="form-check-label" for="remember">
+                                Remember me
+                            </label>
+                        </div>
+                        <a href="#" class="text-decoration-none">Forgot password?</a>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-success btn-lg w-100 mb-3">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+                    </button>
+
+                    <!-- Divider -->
+                    <div class="divider">
+                        <span>OR</span>
+                    </div>
+
+                    <!-- Social Login -->
+                    <button type="button" class="btn btn-outline-primary w-100">
+                        <i class="bi bi-google me-2"></i>Sign in with Google
+                    </button>
+                </form>
+            </div>
+
+            <div class="auth-footer">
+                Don't have an account? <a href="#" id="switchToSignup">Sign Up</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="js/auth.js"></script>
+</body>
+</html>
